@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Tejaswini ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active { display: flex; }
+
+/* Typing animation */
+.typing {
+    font-size: 28px;
+    text-shadow: 0 0 20px pink, 0 0 40px hotpink;
+    border-right: 3px solid pink;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(30, end) forwards, blink 0.7s infinite;
+}
+
+.delay { animation-delay: 2s; }
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+img {
+    width: 280px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px pink;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+.heart::before,
+.heart::after {
+    content:'';
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:pink;
+    border-radius:50%;
+}
+.heart::before { top:-5px; }
+.heart::after { left:-5px; }
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-800px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="page active" id="intro">
+    <h1 class="typing">For Tejaswini ❤️</h1>
+    <p class="typing delay">Tap Anywhere...</p>
+</div>
+
+<!-- Saree -->
+<div class="page" id="p1">
+    <h2 class="typing">My Beautiful ❤️</h2>
+    <img src="saree.jpg">
+</div>
+
+<!-- Kids -->
+<div class="page" id="p2">
+    <h2 class="typing">Cutest Baby 👶</h2>
+    <img src="kids.jpg">
+</div>
+
+<!-- Slideshow -->
+<div class="page" id="p3">
+    <h2 class="typing">Our Memories 💞</h2>
+    <img id="slide" src="pic1.jpg">
+</div>
+
+<!-- Final -->
+<div class="page" id="end">
+    <h1 class="typing">I LOVE YOU ❤️</h1>
+    <p class="typing delay">Will you always be mine? 💍</p>
+</div>
+
+<!-- MUSIC ONLY -->
+<audio id="music" loop src="song.mp3"></audio>
+
+<script>
+let pages = ["intro","p1","p2","p3","end"];
+let current = 0;
+
+function restartTyping() {
+    let texts = document.querySelectorAll(".typing");
+    texts.forEach(el => {
+        el.style.animation = "none";
+        el.offsetHeight;
+        el.style.animation = null;
+    });
+}
+
+document.addEventListener("click", () => {
+    document.getElementById(pages[current]).classList.remove("active");
+    current++;
+    if(current >= pages.length) current = pages.length-1;
+    document.getElementById(pages[current]).classList.add("active");
+
+    restartTyping();
+    document.getElementById("music").play();
+});
+
+// slideshow
+let pics = ["pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg"];
+let i = 0;
+setInterval(()=>{
+    let s = document.getElementById("slide");
+    if(s){
+        i = (i+1)%pics.length;
+        s.src = pics[i];
+    }
+},2000);
+
+// hearts
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
